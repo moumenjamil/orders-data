@@ -1,5 +1,5 @@
 """The orders stream processor: reads order events from Kafka and keeps orders_live in MySQL, one
-row per order with its latest status, within a second of each event.
+row per order with its latest status, within a second of each event (one order, one row).
 
 What it must get right (what Assertix checks on every PR):
   - an event Kafka delivers twice is applied once (event_id is remembered in orders_live_seen);

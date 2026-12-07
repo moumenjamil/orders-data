@@ -1,3 +1,4 @@
+-- One row per day: the number and total of that day's orders (finance reads it at 07:00).
 -- Plain SQL that runs on PostgreSQL and Snowflake alike (no FILTER clause).
 select
     order_date,

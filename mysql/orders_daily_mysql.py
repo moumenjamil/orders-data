@@ -1,5 +1,5 @@
 """orders_daily on MySQL (T6): the team's job, run by GitHub Actions (no orchestrator Assertix
-can start; the workflow reports each run to Assertix).
+can start; the workflow reports each run to Assertix, with the environment it wrote to).
 
 shop PostgreSQL (orders)
   -> MySQL landing.orders: that day's slice replaced (dt), with _loaded_at (UTC)
