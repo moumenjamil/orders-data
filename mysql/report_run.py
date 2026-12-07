@@ -2,7 +2,9 @@
 like a GitHub webhook (X-Hub-Signature-256, HMAC-SHA256 with the project's webhook secret).
 Usage: report_run.py STATUS   (queued, running, success, failed or cancelled)
 Settings from the environment: ASSERTIX_URL, ASSERTIX_WEBHOOK_SECRET, REPO, PIPELINE_ID, RUN_ID,
-COMMIT_SHA, STARTED_AT (ISO-8601). A failed run's reason is read from run_error.txt.
+COMMIT_SHA, STARTED_AT (ISO-8601), TARGET (where the run writes: ci on a PR, dev on main; sent as
+"environment", so Assertix checks the tables of that environment). A failed run's reason is read from
+run_error.txt.
 A report that cannot be delivered is printed, never fails the job.
 A report that did not get through for a passing reason (no connection, a timeout, 429, a 5xx, a 404 that is
 not Assertix' own answer, e.g. a tunnel briefly offline) is sent again, up to 5 times over about a minute;
@@ -25,6 +27,8 @@ status = sys.argv[1]
 body = {"repo": os.environ["REPO"], "pipelineId": os.environ["PIPELINE_ID"], "runId": os.environ["RUN_ID"],
         "status": status, "commitSha": os.environ.get("COMMIT_SHA") or None,
         "startedAt": os.environ.get("STARTED_AT") or None}
+if os.environ.get("TARGET"):
+    body["environment"] = os.environ["TARGET"]
 if status in ("success", "failed", "cancelled"):
     body["endedAt"] = datetime.now(timezone.utc).isoformat()
 err = Path("run_error.txt")

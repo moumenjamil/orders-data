@@ -28,6 +28,8 @@ jobs:
       ASSERTIX_URL: ${{ vars.ASSERTIX_URL }}
       ASSERTIX_WEBHOOK_SECRET: ${{ secrets.ASSERTIX_WEBHOOK_SECRET }}
       PR: ${{ github.event_name == 'pull_request' && 'yes' || 'no' }}
+      # where the run writes; the reports send it too, so Assertix checks the same tables
+      TARGET: ${{ github.event_name == 'pull_request' && 'ci' || 'dev' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -52,7 +54,6 @@ jobs:
           TOPIC: ${{ env.PR == 'yes' && 'order-events-ci' || 'order-events' }}
           DLQ_TOPIC: ${{ env.PR == 'yes' && 'order-events-dlq-ci' || 'order-events-dlq' }}
           GROUP: ${{ env.PR == 'yes' && 'orders-live-ci' || 'orders-live' }}
-          TARGET: ${{ env.PR == 'yes' && 'ci' || 'dev' }}
           FIRST_WAIT: ${{ env.PR == 'yes' && '600' || '60' }}
           IDLE: ${{ env.PR == 'yes' && '180' || '20' }}   # S4: 3 min after a test's events (a PR's next test on it may follow)
           MYSQL_HOST: ${{ vars.MYSQL_HOST }}
