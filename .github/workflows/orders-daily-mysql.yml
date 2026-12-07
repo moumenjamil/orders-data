@@ -21,6 +21,8 @@ jobs:
       COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       ASSERTIX_URL: ${{ vars.ASSERTIX_URL }}
       ASSERTIX_WEBHOOK_SECRET: ${{ secrets.ASSERTIX_WEBHOOK_SECRET }}
+      # where the run writes; the reports send it too, so Assertix checks the same tables
+      TARGET: ${{ github.event_name == 'pull_request' && 'ci' || 'dev' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,7 +42,6 @@ jobs:
           MYSQL_PORT: ${{ vars.MYSQL_PORT }}
           MYSQL_USER: orders_pipeline
           MYSQL_PASSWORD: ${{ secrets.MYSQL_PIPELINE_PASSWORD }}
-          TARGET: ${{ github.event_name == 'pull_request' && 'ci' || 'dev' }}
         run: python mysql/orders_daily_mysql.py
       - name: report the result
         if: always()
