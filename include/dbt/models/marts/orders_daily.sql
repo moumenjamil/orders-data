@@ -1,3 +1,4 @@
+-- D7-72 lab: a PR on the Neon pipeline to review its generated checks; no change in behaviour.
 -- Plain SQL that runs on PostgreSQL and Snowflake alike (no FILTER clause).
 select
     order_date,
