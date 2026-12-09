@@ -16,3 +16,4 @@ ENV ARGUS_LAB_DBT_BIN=/usr/local/airflow/dbt-venv/bin/dbt \
     ARGUS_LAB_GX_PYTHON=/usr/local/airflow/gx-venv/bin/python \
     ARGUS_LAB_GX_DIR=/usr/local/airflow/include/gx \
     DBT_LOG_PATH=/tmp/dbt-logs
+# runtime bump
